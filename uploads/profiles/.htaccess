@@ -1,0 +1,14 @@
+# Uploaded pictures are data, never code: stop PHP (or any script) running here.
+<IfModule mod_php7.c>
+    php_flag engine off
+</IfModule>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|asp|aspx|sh|exe)$">
+    Require all denied
+</FilesMatch>
+
+Options -ExecCGI
+AddType text/plain .php .php3 .php4 .php5 .php7 .phtml
